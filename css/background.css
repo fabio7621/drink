@@ -1,0 +1,5 @@
+#rays{background:repeating-conic-gradient(from 0deg at 50% 46%,var(--yolk) 0 9deg,var(--yolk2) 9deg 18deg)}
+#view>*{position:absolute;display:block}
+#cam,#demo{inset:0;width:100%;height:100%;object-fit:cover}
+#cam{background:var(--navy)}
+#pic{border:7px solid #fff;border-radius:14px;box-shadow:0 0 0 3px var(--navy),0 10px 0 3px var(--navy);background:#fff}

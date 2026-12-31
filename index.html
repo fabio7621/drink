@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>飲料大抽選</title>
+<meta name="description" content="手機 AR 抽獎小遊戲。開鏡頭或拍照掃描橘紅色的手搖飲紙杯，杯子上會跳出 3D 日式福引抽獎機，自動轉動、掉出金球，每次都中獎，顯示恭喜中獎獲得一杯飲料。蛋黃黃與鈷藍的日本祭典攤位風格。也可以說是 AR 轉盤、福引、ガラポン、搖獎機。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/background.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/scan.css">
+<link rel="stylesheet" href="css/win.css">
+<link rel="stylesheet" href="css/dialog.css">
+</head>
+<body>
+
+<!-- 背景：祭典放射線；鏡頭／照片／示範畫面疊在上面 -->
+<div id="rays"></div>
+<div id="view"><video id="cam" playsinline muted autoplay hidden></video><img id="pic" alt="你拍的飲料照片" hidden><canvas id="demo" hidden></canvas></div>
+<canvas id="gl"></canvas>
+
+<!-- 首頁：抽獎攤位 -->
+<main id="home">
+  <div class="awning"></div>
+  <h1>飲料大抽選</h1>
+  <div id="slot"></div>
+  <div class="stall">
+    <p id="lead">掃描你的飲料杯，抽獎機就會跳出來</p>
+    <button class="btn main" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8h8l-1 9H9z"/></svg><span id="gotx">開鏡頭掃描</span></button>
+    <label class="btn" id="shot" tabindex="0" role="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg><span>拍照或選照片</span></label>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="row"><span>影像只在你的裝置上辨識</span><button class="link" id="show">看示範</button></div>
+  </div>
+</main>
+
+<!-- 掃描中 -->
+<div class="bar" id="bar" hidden>
+  <button class="ico" id="back" aria-label="回首頁"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div id="tag"><i></i><span id="tagtx">鏡頭使用中</span></div>
+  <button class="ico" id="snd" aria-label="聲音" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="sw" d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+</div>
+<svg id="mark" hidden><path id="m1" stroke="#0b1f66" stroke-width="11"/><path id="m2" stroke="#fff" stroke-width="5"/></svg>
+<div id="hint" role="status" aria-live="polite" hidden></div>
+
+<!-- 中獎 -->
+<section id="win" role="alert" aria-label="恭喜中獎，獲得一杯飲料" hidden>
+  <h2 aria-hidden="true"><svg viewBox="0 0 100 100" style="--r:-9deg;--y:.14em;--d:0s"><text x="50" y="87">恭</text><text x="50" y="87">恭</text><text x="50" y="87">恭</text><text x="50" y="87">恭</text></svg><svg viewBox="0 0 100 100" style="--r:-3deg;--y:0em;--d:.09s"><text x="50" y="87">喜</text><text x="50" y="87">喜</text><text x="50" y="87">喜</text><text x="50" y="87">喜</text></svg><svg viewBox="0 0 100 100" style="--r:3deg;--y:0em;--d:.18s"><text x="50" y="87">中</text><text x="50" y="87">中</text><text x="50" y="87">中</text><text x="50" y="87">中</text></svg><svg viewBox="0 0 100 100" style="--r:9deg;--y:.14em;--d:.27s"><text x="50" y="87">獎</text><text x="50" y="87">獎</text><text x="50" y="87">獎</text><text x="50" y="87">獎</text></svg></h2>
+  <div class="foot">
+    <div class="ticket">
+      <svg viewBox="0 0 92 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="46" cy="50" r="40" fill="#6cc9ff"/><circle cx="46" cy="50" r="30" fill="#fff"/><g stroke="#0b1f66" stroke-width="3" stroke-linejoin="round"><path d="M50 30L56 8" stroke="#0b1f66" stroke-width="8" stroke-linecap="round"/><path d="M50 30L56 8" stroke="#ffb714" stroke-width="3.5" stroke-linecap="round"/><path d="M28 34h36l-5 44H33z" fill="#ffb714"/><path d="M30 50h32l-2 14H32z" fill="#fff"/><rect x="25" y="27" width="42" height="8" rx="3" fill="#fff"/></g></svg>
+      <div><b>獲得一杯飲料</b></div>
+      <span class="stamp">中獎</span>
+    </div>
+    <button class="btn main" id="again">再抽一次</button>
+  </div>
+</section>
+
+<!-- 開不了鏡頭／認不出杯子 -->
+<div id="msg" role="dialog" aria-modal="true" aria-labelledby="mh" hidden><div><h2 id="mh"></h2><p id="mp"></p><label class="btn main" for="file" id="mshot" tabindex="0" role="button">拍照或選照片</label><button class="btn" id="mclose">關閉</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<!-- 載入順序有相依性，請勿調換 -->
+<script src="js/recognition/find-cup.js"></script>
+<script src="js/recognition/cup-patterns.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/core/sound.js"></script>
+<script src="js/stage/setup.js"></script>
+<script src="js/stage/machine.js"></script>
+<script src="js/stage/prize-effects.js"></script>
+<script src="js/stage/timeline.js"></script>
+<script src="js/scan/view.js"></script>
+<script src="js/scan/live-scan.js"></script>
+<script src="js/scan/frame.js"></script>
+<script src="js/scan/demo.js"></script>
+<script src="js/app/loop.js"></script>
+<script src="js/app/flow.js"></script>
+</body>
+</html>

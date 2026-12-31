@@ -1,0 +1,18 @@
+#win{position:fixed;inset:0;z-index:7;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(74px + var(--t)) 16px calc(20px + var(--b))}
+#win h2{display:flex;gap:.1em;font:400 clamp(46px,min(19.6vw,12.4vh),116px)/1 var(--big)}
+#win h2 svg{width:1.02em;height:1.02em;overflow:visible;transform:translateY(var(--y)) rotate(var(--r));animation:pop .6s cubic-bezier(.2,1.9,.4,1) backwards;animation-delay:var(--d)}
+#win h2 text{font:400 100px/1 var(--big);text-anchor:middle;stroke-linejoin:round;stroke-linecap:round;fill:var(--yolk2)}
+#win h2 text:nth-child(1){stroke:#fff;fill:#fff;stroke-width:34}
+#win h2 text:nth-child(2){stroke:var(--navy);fill:var(--navy);stroke-width:19}
+#win h2 text:nth-child(3){fill:var(--navy);stroke:var(--navy);stroke-width:19;transform:translateY(5px)}
+@keyframes pop{from{transform:translateY(calc(var(--y) + 40px)) rotate(calc(var(--r) - 40deg)) scale(0)}}
+.foot{display:grid;gap:16px;justify-items:center;width:100%}
+.ticket{position:relative;display:flex;align-items:stretch;width:min(100%,400px);background:#fff;border:3px solid var(--navy);border-radius:14px;box-shadow:0 6px 0 var(--navy);animation:up .55s cubic-bezier(.2,1.5,.4,1) .55s backwards}
+.ticket svg{width:92px;flex:none;background:var(--blue);border-radius:10px 0 0 10px;border-right:3px dashed #fff}
+.ticket div{flex:1;padding:12px 8px;display:grid;place-content:center}
+.ticket b{font:400 clamp(27px,8.6vw,37px)/1.15 var(--big);color:var(--blue);white-space:nowrap}
+.stamp{position:absolute;right:-6px;top:-26px;width:62px;height:62px;border-radius:50%;background:var(--red);color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px var(--navy);display:grid;place-items:center;font:400 19px/1 var(--big);transform:rotate(12deg);animation:stamp .35s cubic-bezier(.3,1.6,.5,1) 1.15s backwards}
+@keyframes stamp{from{transform:rotate(-30deg) scale(3);opacity:0}}
+@keyframes up{from{transform:translateY(120%) rotate(-6deg);opacity:0}}
+#again{pointer-events:auto;min-width:200px;animation:up .4s ease-out 1.5s backwards}
+@media (max-height:640px){#win{padding-top:64px}.foot{gap:10px}.ticket div{padding-block:8px}.ticket svg{width:70px}}

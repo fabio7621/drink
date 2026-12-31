@@ -1,0 +1,15 @@
+:root{--yolk:#ffb714;--yolk2:#ffcb45;--blue:#1450e6;--navy:#0b1f66;--sky:#6cc9ff;--red:#f0432b;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--big:"Dela Gothic One","PingFang TC","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{color-scheme:light;margin:0;background:var(--yolk);color:var(--navy);font:500 16px/1.5 "Chiron GoRound TC","PingFang TC","Noto Sans TC",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+button,.btn{font:800 17px/1.2 "Chiron GoRound TC","PingFang TC","Noto Sans TC",sans-serif;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--navy)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 22px;border-radius:16px;border:3px solid var(--navy);background:#fff;color:var(--navy);box-shadow:0 5px 0 var(--navy);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--navy)}
+.btn.main{background:var(--yolk)}
+.btn svg{width:24px;height:24px;flex:none}
+[hidden]{display:none!important}
+#gl,#rays,#view{position:fixed;inset:0;width:100%;height:100%}
+#gl{pointer-events:none;z-index:3}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
